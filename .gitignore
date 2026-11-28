@@ -1,0 +1,11 @@
+*.log
+.expo
+.expo/
+.metro-cache
+android
+android/
+dist/
+ios
+ios/
+node_modules
+node_modules/

@@ -1,0 +1,7 @@
+{
+  "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
+  "build": {
+    "production": { "environment": "production", "autoIncrement": true, "ios": { "resourceClass": "m-medium" } },
+    "simulator": { "environment": "production", "ios": { "simulator": true, "resourceClass": "m-medium" } }
+  }
+}
