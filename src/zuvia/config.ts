@@ -1,11 +1,11 @@
-// Zuvia app constants. Everything here is a LOCAL placeholder: nothing below has been registered anywhere.
-// No bundle ID, App Store listing, repository, Google Cloud project or in-app purchase exists yet (see PLAN.md, section 11).
+// Zuvia app constants.
+// Registered: bundle ID (Apple developer portal), private GitHub repo, EAS project. Not created: App Store listing, AdMob account, in-app purchases.
 // Pure file (no React Native imports), so the node tests can read it.
 
 export const APP_NAME = "Zuvia";
 export const APP_VERSION = "0.1.0"; // keep equal to app.json and package.json (a test checks)
-/** Placeholder only. The real bundle ID is created after Deep approves it. */
-export const PLACEHOLDER_BUNDLE_ID = "com.zuvia.app";
+/** `com.zuvia.app` (the first choice) is already taken by another Apple developer, so Zuvia uses this one. */
+export const BUNDLE_ID = "com.deepaul.zuvia";
 
 export const SEARCH_ENGINE_URL = "https://www.google.com/search?q=";
 export const START_URL = "https://www.google.com";

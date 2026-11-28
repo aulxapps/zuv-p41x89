@@ -10,7 +10,7 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.zuvia.app",
+      "bundleIdentifier": "com.deepaul.zuvia",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Zuvia lets you import videos and photos from your library into Files.",
         "NSFaceIDUsageDescription": "Zuvia uses Face ID to unlock the app when Privacy Lock is on.",

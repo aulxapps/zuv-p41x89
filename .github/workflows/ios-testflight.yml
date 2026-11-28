@@ -1,0 +1,65 @@
+# iOS build for TestFlight (internal testing only). Runs only when started by hand.
+#
+# Same pattern as CarVee: `eas build --local` on a GitHub macOS runner with EAS-managed credentials
+# (fetched with EXPO_TOKEN), then the IPA is uploaded from the box with `eas submit`.
+# It never submits for App Review and never releases anything. Uses Google TEST ad IDs only.
+#
+# Repository secret (never printed): EXPO_TOKEN.
+name: iOS build to TestFlight
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EAS_BUILD_NO_EXPO_GO_WARNING: "true"
+      CI: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Check Xcode
+        run: |
+          xcodebuild -version
+          sudo xcode-select -s /Applications/Xcode_26.6.app || true
+          xcodebuild -version
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Unit tests
+        run: yarn test
+
+      - name: Type check
+        run: yarn typecheck
+
+      - name: Install EAS CLI
+        run: npm install -g eas-cli@latest
+
+      - name: Build iOS (local, EAS-managed credentials)
+        run: |
+          eas build --platform ios --profile production --local --non-interactive --output "$RUNNER_TEMP/zuvia.ipa"
+          ls -la "$RUNNER_TEMP/zuvia.ipa"
+
+      - name: Keep the IPA for one day (private to this repo)
+        uses: actions/upload-artifact@v4
+        with:
+          name: zuvia-ipa
+          path: ${{ runner.temp }}/zuvia.ipa
+          retention-days: 1

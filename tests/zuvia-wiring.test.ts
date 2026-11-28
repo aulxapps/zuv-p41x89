@@ -85,12 +85,13 @@ test("prices and product ids live only in products-core; no RevenueCat, no CarVe
   assert.doesNotMatch(read("src/api.ts"), /https?:\/\/[a-z0-9.-]*carvee/i);
 });
 
-test("placeholders only: app.json uses com.zuvia.app, no EAS submit profile, no extra paid services", () => {
+test("placeholders only: app.json uses com.deepaul.zuvia, no extra paid services", () => {
   const app = JSON.parse(read("app.json")).expo;
-  assert.equal(app.ios.bundleIdentifier, "com.zuvia.app");
+  assert.equal(app.ios.bundleIdentifier, "com.deepaul.zuvia");
   assert.deepEqual(app.ios.infoPlist.LSApplicationQueriesSchemes.sort(), ["aiv", "nflx"]);
   const eas = JSON.parse(read("eas.json"));
-  assert.equal(eas.submit, undefined, "no store submission configured");
+  assert.equal(eas.submit.production.ios.ascApiKeyPath, "$EXPO_ASC_API_KEY_PATH", "the .p8 path comes from the environment, never committed");
+  assert.deepEqual(eas.submit.production.ios.groups, ["Zuvia Internal"], "TestFlight internal only");
   assert.doesNotMatch(read("app.json"), /googleServicesFile|GOOGLE_API|youtube.*api.?key/i);
 });
 

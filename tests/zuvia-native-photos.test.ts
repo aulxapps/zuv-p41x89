@@ -49,12 +49,12 @@ test("launch-crash fix ported (CarVee e1f6292): miniDockTx has no default parame
 });
 
 test("placeholders agree everywhere: version, bundle ID, product IDs; nothing registered", async () => {
-  const { APP_VERSION, PLACEHOLDER_BUNDLE_ID } = await import("../src/zuvia/config.ts");
+  const { APP_VERSION, BUNDLE_ID } = await import("../src/zuvia/config.ts");
   const app = JSON.parse(read("app.json")).expo;
   assert.equal(app.version, APP_VERSION);
   assert.equal(JSON.parse(read("package.json")).version, APP_VERSION);
-  assert.equal(app.ios.bundleIdentifier, PLACEHOLDER_BUNDLE_ID);
-  assert.equal(PLACEHOLDER_BUNDLE_ID, "com.zuvia.app");
+  assert.equal(app.ios.bundleIdentifier, BUNDLE_ID);
+  assert.equal(BUNDLE_ID, "com.deepaul.zuvia");
   const products = read("src/zuvia/products-core.ts");
   assert.match(products, /zuvia\.removeads\.1m/);
   assert.match(products, /zuvia\.removeads\.3m/);

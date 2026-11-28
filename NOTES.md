@@ -1,6 +1,6 @@
 # Zuvia app: build notes (local only)
 
-Nothing here is registered or published: no GitHub repo, App Store listing, bundle ID, Google Cloud project, IAP or paid service. `com.zuvia.app` is a placeholder in `app.json` only. No iOS build has been made.
+Private GitHub repo `deepaul781-svg/zuvia-app`, EAS project `@deepaul/zuvia`, bundle ID `com.deepaul.zuvia` (the first choice `com.zuvia.app` is taken by another Apple developer) and EAS-managed iOS credentials exist. Not created: App Store Connect app record (needs Deep), AdMob account (Google TEST ids only), IAP products. Builds: TestFlight internal only, via `.github/workflows/ios-testflight.yml` (one manual macOS run, then `eas submit` from the box).
 
 ## What is reused from CarVee (branch `carplay-nowplaying-fix`, synced to e1f6292 = build 151, 28 Nov 2026)
 YouTube stack: `app/youtube.tsx`, `src/youtube-*` (autoplay-always + ended fallback, old-song continuity, centred swipe, persisted session, faster start, the launch-crash fix), `src/components/youtube-site-host.tsx`, `youtube-mini-player.tsx`, `youtube-loading.tsx`, `airplay-route-button.tsx`, `src/background*`, `media-*`, `now-playing-*`, `remote-commands-core`, `audio-session-core`, `airplay-surfaces-core`, `browser-shortcuts-core`, `src/api.ts`, `src/queue.ts`, `src/auth/token-store.ts`, `src/utils/storage/*`, `src/theme/motion.ts`.

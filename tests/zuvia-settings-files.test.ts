@@ -4,7 +4,7 @@ import { DEFAULT_SETTINGS, normalizeSettings, homeUrl, LANGUAGE_LABEL } from "..
 import { SLEEP_OPTIONS_MIN, sleepDeadline, remainingMs, isExpired, formatRemaining, optionLabel, PAUSE_ALL_MEDIA_SCRIPT } from "../src/zuvia/sleep-timer-core.ts";
 import { isBlockedByFilter, blockedPageHtml, filterLabel } from "../src/zuvia/content-filter-core.ts";
 import { fileKind, formatBytes, uniqueFileName, fileNameFromUrl, isDownloadAllowed, sortFiles, photoFileName } from "../src/zuvia/files-core.ts";
-import { LINKS, PLACEHOLDER_BUNDLE_ID } from "../src/zuvia/config.ts";
+import { LINKS, BUNDLE_ID } from "../src/zuvia/config.ts";
 
 test("settings: defaults match the mock (history on, lock off, dark theme on, sleep timer off)", () => {
   assert.equal(DEFAULT_SETTINGS.keepHistory, true);
@@ -97,7 +97,7 @@ test("files: downloads from YouTube and the DRM services are refused (5.2.3)", (
 });
 
 test("nothing is registered: placeholder bundle ID and no live links", () => {
-  assert.equal(PLACEHOLDER_BUNDLE_ID, "com.zuvia.app");
+  assert.equal(BUNDLE_ID, "com.deepaul.zuvia");
   for (const v of Object.values(LINKS)) assert.equal(v, "");
 });
 

@@ -1,7 +1,35 @@
 {
-  "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
   "build": {
-    "production": { "environment": "production", "autoIncrement": true, "ios": { "resourceClass": "m-medium" } },
-    "simulator": { "environment": "production", "ios": { "simulator": true, "resourceClass": "m-medium" } }
+    "production": {
+      "environment": "production",
+      "autoIncrement": true,
+      "ios": {
+        "resourceClass": "m-medium"
+      }
+    },
+    "simulator": {
+      "environment": "production",
+      "ios": {
+        "simulator": true,
+        "resourceClass": "m-medium"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleTeamId": "J9D6X4NNFA",
+        "ascApiKeyPath": "$EXPO_ASC_API_KEY_PATH",
+        "ascApiKeyId": "245C4RUBR8",
+        "ascApiKeyIssuerId": "65a61557-b504-4105-be5d-ada93cd474ab",
+        "groups": [
+          "Zuvia Internal"
+        ]
+      }
+    }
   }
 }
