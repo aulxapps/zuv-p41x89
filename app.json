@@ -93,6 +93,17 @@
     ],
     "experiments": {
       "typedRoutes": false
+    },
+    "owner": "deepaul",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "202354ae-5a1a-4ae7-8c9e-cef7a46317b8"
+      }
     }
   }
 }
