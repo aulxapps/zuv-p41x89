@@ -62,7 +62,8 @@ jobs:
           eas build --platform ios --profile production --local --non-interactive --output "$RUNNER_TEMP/zuvia.ipa"
           ls -la "$RUNNER_TEMP/zuvia.ipa"
 
-      - name: Keep the IPA for one day (private to this repo)
+      - name: Keep the IPA only for private non-submission builds
+        if: ${{ github.event.repository.private && !inputs.submit }}
         uses: actions/upload-artifact@v4
         with:
           name: zuvia-ipa
