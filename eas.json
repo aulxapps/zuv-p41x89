@@ -30,6 +30,15 @@
           "Zuvia Internal"
         ]
       }
+    },
+    "ci": {
+      "ios": {
+        "ascAppId": "6848734247",
+        "appleTeamId": "J9D6X4NNFA",
+        "groups": [
+          "Zuvia Internal"
+        ]
+      }
     }
   }
 }
