@@ -9,6 +9,11 @@ name: iOS build to TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      submit:
+        description: "Upload the signed IPA to internal TestFlight"
+        type: boolean
+        default: false
 
 concurrency:
   group: ios-testflight
@@ -63,3 +68,25 @@ jobs:
           name: zuvia-ipa
           path: ${{ runner.temp }}/zuvia.ipa
           retention-days: 1
+
+      - name: Submit signed IPA to internal TestFlight
+        if: ${{ inputs.submit }}
+        env:
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+        run: |
+          test -n "$ASC_API_KEY_P8" && test -n "$ASC_API_KEY_ID" || { echo "Missing App Store Connect upload credentials"; exit 1; }
+          umask 077
+          printf '%s\n' "$ASC_API_KEY_P8" > "$RUNNER_TEMP/asc.p8"
+          node -e '
+            const fs = require("fs");
+            const j = JSON.parse(fs.readFileSync("eas.json", "utf8"));
+            j.submit.production.ios.ascApiKeyPath = process.env.RUNNER_TEMP + "/asc.p8";
+            j.submit.production.ios.ascApiKeyId = process.env.ASC_API_KEY_ID.trim();
+            fs.writeFileSync("eas.json", JSON.stringify(j, null, 2));
+          '
+          eas submit --platform ios --profile production --path "$RUNNER_TEMP/zuvia.ipa" --non-interactive
+
+      - name: Remove upload key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc.p8"
